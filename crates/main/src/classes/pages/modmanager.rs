@@ -185,6 +185,11 @@ pub struct Mod {
     pub source: Option<ModSource>,
     pub added: Option<SystemTime>,
     pub modified: Option<SystemTime>,
+    pub gamebanana_url: Option<String>,
+}
+
+fn gamebanana_url_of(source: &ModSource) -> Option<String> {
+    (source.mod_id > 0).then(|| shared::classes::gamebanana::api::mod_page(source.mod_id))
 }
 
 impl Default for Mod {
@@ -205,6 +210,7 @@ impl Default for Mod {
             source: None,
             added: None,
             modified: None,
+            gamebanana_url: None,
         }
     }
 }
@@ -265,6 +271,8 @@ impl ModManager {
             modified,
             ..Default::default()
         };
+
+        mod_data.gamebanana_url = mod_data.source.as_ref().and_then(gamebanana_url_of);
 
         if let Some(author) = mod_data
             .source
@@ -1927,6 +1935,7 @@ impl ModManagerHandler {
                         restart_required: false,
                         tag: ModTag::None,
                         has_icon_png: false,
+                        has_gamebanana_url: false,
                     };
                     items.push(header.clone());
                     section.push(header);
@@ -1967,6 +1976,7 @@ impl ModManagerHandler {
                             restart_required: state.restart_required.contains(&mod_id(m)),
                             tag: Self::tag_for(m, &state.updates),
                             has_icon_png: m.has_icon_png,
+                            has_gamebanana_url: m.gamebanana_url.is_some(),
                         };
                         items.push(item.clone());
                         section.push(item);
@@ -3315,6 +3325,16 @@ impl ModManagerHandler {
             }
             if let Err(e) = open::that(&link) {
                 error!("could not open support link '{link}': {e}");
+            }
+        });
+
+        w.on_mod_open_gamebanana(move |id| {
+            let Some(m) = Self::mod_by_id(&id) else {
+                return;
+            };
+            let Some(link) = m.gamebanana_url else { return };
+            if let Err(e) = open::that(&link) {
+                error!("could not open the GameBanana page '{link}': {e}");
             }
         });
 

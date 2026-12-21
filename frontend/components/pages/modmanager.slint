@@ -609,6 +609,7 @@ export component ModManagerPage inherits Rectangle {
     callback delete-mod(string);
     callback rename-mod(string, string);
     callback select-mod(string);
+    callback open-mod-gamebanana(string);
     callback select-all();
     callback open-mod-link(string);
     callback set-mod-notes(string, string);
@@ -1758,6 +1759,7 @@ export component ModManagerPage inherits Rectangle {
                             update(id) => { root.update-mod(id); }
                             request-delete(id, name) => { root.pending-delete-id = id; }
                             open-link(id) => { root.open-mod-link(id); }
+                            open-gamebanana(id) => { root.open-mod-gamebanana(id); }
                             view-icon(id) => {
                                 root.icon-viewer-image = mod.icon;
                                 root.icon-viewer-name = mod.name;
@@ -1938,6 +1940,7 @@ export component ModManagerPage inherits Rectangle {
                                     update(id) => { root.update-mod(id); }
                                     request-delete(id, name) => { root.pending-delete-id = id; }
                                     open-link(id) => { root.open-mod-link(id); }
+                                    open-gamebanana(id) => { root.open-mod-gamebanana(id); }
                                     view-icon(id) => {
                                         root.icon-viewer-image = mod.icon;
                                         root.icon-viewer-name = mod.name;

@@ -284,6 +284,7 @@ export component MainWindow inherits Window {
     callback mod-select(string);
     callback mod-set-notes(string, string);
     callback mod-open-link(string);
+    callback mod-open-gamebanana(string);
     callback mod-move-to-group(string, string);
     in-out property <[GroupOption]> mods-groups: [];
     callback mods-move-selected-to-group(string);
@@ -1450,6 +1451,7 @@ export component MainWindow inherits Window {
             select-all => { root.mods-select-all(); }
             set-mod-notes(id, notes) => { root.mod-set-notes(id, notes); }
             open-mod-link(id) => { root.mod-open-link(id); }
+            open-mod-gamebanana(id) => { root.mod-open-gamebanana(id); }
             toggle-all => { root.mods-toggle-all(); }
             toggle-selected => { root.mods-toggle-selected(); }
             delete-selected => { root.mods-delete-selected(); }

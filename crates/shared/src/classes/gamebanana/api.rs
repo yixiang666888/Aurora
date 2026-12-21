@@ -607,3 +607,7 @@ pub fn registry_game(gamebanana_id: u32) -> Option<&'static dyn Game> {
 pub fn game_page(game: &GameId) -> Option<String> {
     gamebanana_id(game).map(|id| format!("{BASE_URL}/games/{id}"))
 }
+
+pub fn mod_page(mod_id: u32) -> String {
+    format!("{BASE_URL}/mods/{mod_id}")
+}

@@ -28,6 +28,7 @@ export struct ModItem {
     restart-required: bool,
     tag: ModTag,
     has-icon-png: bool,
+    has-gamebanana-url: bool,
 }
 
 component RestartPill inherits Rectangle {
@@ -126,6 +127,7 @@ export component ModCard inherits Rectangle {
     callback toggle-enabled(string /* id */);
     callback update(string /* id */);
     callback open-link(string /* id */);
+    callback open-gamebanana(string /* id */);
     callback view-icon(string /* id */);
     callback change-icon(string /* id */);
     callback drag-started(string /* id */, string /* name */);
@@ -549,6 +551,32 @@ export component ModCard inherits Rectangle {
             RestartPill { }
         }
 
+        if root.item.has-gamebanana-url: VerticalLayout {
+            alignment: center;
+            gb-btn := Rectangle {
+                width: 28px;
+                height: 28px;
+                border-radius: 6px;
+                background: gb-link-ta.has-hover ? Palette.fg-16 : transparent;
+                animate background { duration: 100ms; }
+
+                Image {
+                    source: Icons.gamebanana;
+                    width: 16px;
+                    height: 16px;
+                    image-rendering: smooth;
+                    image-fit: contain;
+                    opacity: gb-link-ta.has-hover ? 1.0 : 0.8;
+                    animate opacity { duration: 100ms; }
+                }
+
+                gb-link-ta := TouchArea {
+                    mouse-cursor: pointer;
+                    clicked => { root.open-gamebanana(root.item.id); }
+                }
+            }
+        }
+
         VerticalLayout {
             alignment: center;
             delete-btn := Rectangle {
@@ -917,6 +945,34 @@ export component ModCard inherits Rectangle {
 
                     grid-update-ta := TouchArea {
                         clicked => { root.update(root.item.id); }
+                    }
+                }
+            }
+
+            if root.item.has-gamebanana-url: VerticalLayout {
+                alignment: center;
+                grid-gb-btn := Rectangle {
+                    width: 24px;
+                    height: 24px;
+                    border-radius: 6px;
+                    background: grid-gb-ta.has-hover ? Palette.fg-16 : transparent;
+                    animate background { duration: 100ms; }
+
+                    Image {
+                        source: Icons.gamebanana;
+                        width: 14px;
+                        height: 14px;
+                        x: (parent.width - self.width) / 2;
+                        y: (parent.height - self.height) / 2;
+                        image-rendering: smooth;
+                        image-fit: contain;
+                        opacity: grid-gb-ta.has-hover ? 1.0 : 0.8;
+                        animate opacity { duration: 100ms; }
+                    }
+
+                    grid-gb-ta := TouchArea {
+                        mouse-cursor: pointer;
+                        clicked => { root.open-gamebanana(root.item.id); }
                     }
                 }
             }

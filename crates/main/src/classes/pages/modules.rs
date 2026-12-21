@@ -311,6 +311,7 @@ impl ModulesHandler {
                     restart_required: false,
                     tag: ModTag::None,
                     has_icon_png: false,
+                    has_gamebanana_url: false,
                 })
                 .collect();
 
