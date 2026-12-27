@@ -54,6 +54,7 @@ const EPIC: &str = "epic";
 const EPIC_MARKER: &str = "EOSSDK-Win64-Shipping.dll";
 const EPIC_APP: &str = "2a4ea9858dfc4c838604d7539c0f468a";
 const GAMEBANANA_ID: u32 = 24145;
+const CHARACTER_CATEGORY: u32 = 52707;
 
 const MARKERS: &[&str] = &[CLIENT_EXE, PAKS];
 const ENGINE_DIR: &str = "Everlight";
@@ -636,6 +637,11 @@ const SHIPPED_ADDONS: &[ShippedAddon] = &[
         legacy_names: &[],
     },
     ShippedAddon {
+        name: "Snowy Silver Palace",
+        config_key: "snowy_sp",
+        legacy_names: &[],
+    },
+    ShippedAddon {
         name: "Hide UID",
         config_key: "uid_rem",
         legacy_names: &[],
@@ -682,12 +688,17 @@ const PAK_ADDONS: &[PakAddon] = &[
     PakAddon {
         config_key: "readable_dialogue",
         folder: "ReadableDialogue",
-        base_names: &["ReadableText_99_P"],
+        base_names: &["ReadableText_99_P", "ReadableText_Table_P"],
     },
     PakAddon {
         config_key: "more_like_aaa",
         folder: "MoreLikeAAA",
         base_names: &["MoreLikeAAA_99_P"],
+    },
+    PakAddon {
+        config_key: "snowy_sp",
+        folder: "SnowySP",
+        base_names: &["OSnowSP_99_P", "OSnowSP_Lua_99_P"],
     },
     PakAddon {
         config_key: "uid_rem",
@@ -803,7 +814,11 @@ impl GameBananaSupport for SilverPalace {
         GAMEBANANA_ID
     }
 
-    fn characters(&self) -> &[RemoteCharacter] {
+    fn character_category(&self) -> u32 {
+        CHARACTER_CATEGORY
+    }
+
+    fn fallback_characters(&self) -> &[RemoteCharacter] {
         REMOTE_CHARACTERS
     }
 }

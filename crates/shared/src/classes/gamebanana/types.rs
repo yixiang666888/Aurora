@@ -27,6 +27,7 @@ pub struct GbModFile {
     pub md5: String,
     pub is_archived: bool,
     pub has_contents: bool,
+    pub version: Option<String>,
 }
 
 #[derive(Debug, Clone)]
@@ -38,6 +39,23 @@ pub struct ModProfile {
     pub thumbnail: Vec<u8>,
     pub is_nsfw: bool,
     pub files: Vec<GbModFile>,
+}
+
+#[derive(Debug, Clone)]
+pub struct Character {
+    pub category: u32,
+    pub name: String,
+    pub icon: Vec<u8>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct CharacterCategory {
+    #[serde(rename = "_idRow")]
+    pub id: u32,
+    #[serde(rename = "_sName")]
+    pub name: String,
+    #[serde(rename = "_sIconUrl", default)]
+    pub icon_url: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -121,6 +139,8 @@ pub struct ApiFile {
     pub is_archived: bool,
     #[serde(rename = "_bHasContents", default)]
     pub has_contents: bool,
+    #[serde(rename = "_sVersion", default)]
+    pub version: Option<String>,
 }
 
 #[derive(Debug, Deserialize, Clone)]
